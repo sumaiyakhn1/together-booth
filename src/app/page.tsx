@@ -45,12 +45,12 @@ export default function Landing() {
           </p>
         </div>
 
-        <div className="w-full bg-white/70 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-booth-brown/5 border border-white/50 space-y-8">
+        <div className="w-full bg-white/70 backdrop-blur-md p-8 rounded-3xl shadow-xl shadow-booth-brown/5 border border-white/50 space-y-8 relative z-20">
           
           <div className="space-y-2">
             <label className="text-booth-brown/80 font-medium pl-2">Your Name</label>
             <div className="relative">
-              <User size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-booth-brown/40" />
+              <User size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-booth-brown/40 pointer-events-none" />
               <input 
                 type="text" 
                 value={userName}
@@ -62,12 +62,18 @@ export default function Landing() {
           </div>
 
           <button 
-            onClick={handleCreateBooth}
-            disabled={!userName.trim()}
-            className="w-full group relative flex items-center justify-center space-x-3 bg-booth-brown text-booth-cream py-4 px-6 rounded-2xl hover:bg-booth-dark transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-md disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none"
+            type="button"
+            onClick={(e) => {
+              if (!userName.trim()) {
+                alert("Please enter your name first!");
+                return;
+              }
+              handleCreateBooth();
+            }}
+            className="w-full group relative flex items-center justify-center space-x-3 bg-booth-brown text-booth-cream py-4 px-6 rounded-2xl hover:bg-booth-dark transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-md"
           >
-            <Heart size={20} className="group-hover:animate-pulse" />
-            <span className="font-medium text-lg">Create a Booth</span>
+            <Heart size={20} className="group-hover:animate-pulse pointer-events-none" />
+            <span className="font-medium text-lg pointer-events-none">Create a Booth</span>
           </button>
 
           <div className="relative flex items-center py-2">
@@ -76,9 +82,20 @@ export default function Landing() {
             <div className="flex-grow border-t border-booth-brown/20"></div>
           </div>
 
-          <form onSubmit={handleJoinBooth} className="space-y-4">
+          <form onSubmit={(e) => {
+            e.preventDefault();
+            if (!userName.trim()) {
+              alert("Please enter your name first!");
+              return;
+            }
+            if (!roomCode.trim()) {
+              alert("Please enter a room code!");
+              return;
+            }
+            handleJoinBooth(e);
+          }} className="space-y-4">
             <div className="relative">
-              <Users size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-booth-brown/40" />
+              <Users size={20} className="absolute left-4 top-1/2 transform -translate-y-1/2 text-booth-brown/40 pointer-events-none" />
               <input 
                 type="text" 
                 value={roomCode}
@@ -89,8 +106,7 @@ export default function Landing() {
             </div>
             <button 
               type="submit"
-              disabled={!roomCode.trim() || !userName.trim()}
-              className="w-full bg-booth-beige text-booth-brown py-4 px-6 rounded-2xl hover:bg-booth-peach transition-all duration-300 font-medium text-lg disabled:opacity-50 disabled:cursor-not-allowed shadow-sm"
+              className="w-full bg-booth-beige text-booth-brown py-4 px-6 rounded-2xl hover:bg-booth-peach transition-all duration-300 font-medium text-lg shadow-sm"
             >
               Join Booth
             </button>

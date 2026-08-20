@@ -17,7 +17,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${playfair.variable} font-sans bg-booth-cream text-booth-brown antialiased`}>
+      <body suppressHydrationWarning className={`${inter.variable} ${playfair.variable} font-sans bg-booth-cream text-booth-brown antialiased`}>
         {children}
       </body>
     </html>
